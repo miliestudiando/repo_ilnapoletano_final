@@ -36,25 +36,28 @@
     <header>
         <div id="header-container">
             <div id="logo"><img src="img/logo-og.webp" alt="Logo de Pizzería il Napoletano"></div>
-            <nav>
+            <button id="hamburger-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+            <nav id="main-nav">
                 <ul>
                     <li><a href="">HOME</a></li>
-                    <li><a href="">NOSOTROS</a></li>
+                    <li><a href="#nosotros">NOSOTROS</a></li>
                     <li><a href="">SUCURSALES & DELIVERY</a></li>
-                    <li><a href="">PROMOS</a></li>
-                    <li><a href="">CONTACTO</a></li>
+                    <li><a href="#promos">PROMOS</a></li>
+                    <li><a href="#contacto">CONTACTO</a></li>
                 </ul>
             </nav>
         </div>
     </header>
     <main>
-        <h1 class="animate__animated animate__backInDown brand-header">Pizza il Napoletano</h1>
+        <h1 class="animate__animated animate__backInDown brand-header" id="nosotros">Pizza il Napoletano</h1>
         <h2 class="animate__animated animate__backInLeft">NUESTRAS PIZZAS</h2>
 
-        <ul class="gallery">
-
+        <ul class="gallery" id="promos">
         </ul>
-
     </main>
     <footer>
         <div class="footer-content">
@@ -64,17 +67,17 @@
                     <li><a href="">Nosotros</a></li>
                     <li><a href="">Delivery & Sucursales</a></li>
                     <li><a href="">Promos</a></li>
-                    <li><a href="">Contacto</a></li>
-                    <li><a href="">Política de Privacidad</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                    <li><a href="#privacidad">Política de Privacidad</a></li>
                 </ul>
             </div>
-            <div class="footer-social">
+            <div class="footer-social" id="contacto">
                 <a href="https://www.facebook.com"><i class="fa-brands fa-facebook"></i></a><a href="https://x.com"><i
                         class="fa-brands fa-x-twitter"></i></a><a href="https://www.instagram.com"><i
                         class="fa-brands fa-instagram"></i></a>
             </div>
-            <div class="footer-copyright">
-                <p>&COPY; 2026 Mi Sitio Web. Todos los derechos reservados.</p>
+            <div class="footer-copyright" id="privacidad">
+                <p>&COPY; 2026 Milagros López. Todos los derechos reservados.</p>
             </div>
         </div>
     </footer>
@@ -82,95 +85,7 @@
         target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Contactar por WhatsApp">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
-    <script>
-        // Función para el carrito
-        // Es una variable de tipo lista/array
-        let preciosCarrito = [];
-
-        // La función es para agrupar mucho código para una tarea especifica
-        function abrirModal(pizza) {
-            // Dentro hay que construir un objeto
-            Swal.fire({
-                title: pizza.nombre,
-                html: `<img src="${pizza.imagen}"
-                         alt="${pizza.nombre}"
-                         style="width:100%; border-radius:8px; margin-bottom:12px">
-                    <p style="color:#555; font-size:1rem; margin-bottom:12px">
-                        ${pizza.descripcion}
-                    </p>
-                    <p style="color:#135D76; font-size:2rem; font-weight:bold; margin:0">
-                        $ ${pizza.precio.toLocaleString('es-AR')}
-                    </p>`,
-                confirmButtonText: 'Cerrar',
-                confirmButtonColor: '#0D7139',
-                width: '500px'
-            }); // End of Swal.fire
-        } // end of function
-
-        function calcularPrecio(pizza) {
-            preciosCarrito.push(pizza.precio);
-            // muestra el precio que se incorpora al carrito
-            console.log(`Precios en el carrito: $${preciosCarrito}`);
-            // si fuera "const" no se modifica el valor
-            let total = 0;
-            // recorre la lista
-            preciosCarrito.forEach(precio => {
-                // Tiene que sumar todo en el total
-                // acumulador
-                total = total + precio;
-            }); // end of forEach
-            console.log(total);
-        } // End of calcularPrecio
-
-        async function cargarProductos() {
-            // Cargar el archivo JSON
-            try {
-                const response = await fetch('products.json');
-                const data = await response.json();
-                console.log(data);
-                // Toma la class del HTML = gallery (UL)
-                const gallery = document.querySelector('.gallery');
-                // Con '' solo, vacía lo que haya dentro del elemento.
-                gallery.innerHTML = '';
-                // forEach recorre toda la lista
-                data.productos.forEach(pizza => {
-                    // qué se agrega al HTML-Gallery
-                    const li = document.createElement('li');
-                    // agrega algo al <li>
-                    // toLocalString(es-AR) "localiza" el precio
-                    li.innerHTML = `<div class="box">
-                    <figure>
-                        <img class="img-clickeable" src="${pizza.imagen}" alt="${pizza.nombre}"/>
-                        <figcaption>
-                            <h3>${pizza.nombre}</h3>
-                            <p>$ ${pizza.precio.toLocaleString('es-AR')}</p>
-                            <time>${pizza.fecha}</time>
-                        </figcaption>
-                    </figure>
-                    <button class="button" value="${pizza.id}" data-price="$ ${pizza.precio}">
-                        Añadir al carrito <i class="fa-solid fa-cart-shopping"></i>
-                    </button>
-                </div>`;
-                    // Invoca la función para que funcione (?) y muestre el modal/pestaña
-                    const img = li.querySelector('.img-clickeable');
-                    img.addEventListener('click', () => abrirModal(pizza));
-                    // Añade <li>'s al <ul class=gallery)
-                    gallery.appendChild(li);
-                    // Cálculo de precios que se elijan con los botones
-                    // Atrapa a todos los botones
-                    const btn = li.querySelector('.button');
-                    // Agrega la funcionalidad de agregar al carrito con el click
-                    btn.addEventListener('click', () => calcularPrecio(pizza));
-                }); // End of forEach
-            } // End of try
-            catch (error) {
-                // Console ERROR no log
-                console.error('Error al cargar productos:', error);
-            }  // End of catch
-        } // End of Function
-        document.addEventListener('DOMContentLoaded', cargarProductos);
-
-    </script>
+    <script src="main.js"></script>
 </body>
 
 </html>

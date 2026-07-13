@@ -40,6 +40,45 @@ nav ul li a:hover {
     color: #fff;
 }
 
+/* menú hamburguesa */
+#hamburger-btn {
+    display: none;
+    /* oculto en desktop */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.hamburger-line {
+    display: block;
+    width: 28px;
+    height: 3px;
+    border-radius: 2px;
+    background-color: var(--color-nav);
+    transition: transform 0.3s ease, opacity 0.3s ease, background-color 0.3s ease;
+}
+
+/* Convierte las 3 líneas en una X cuando el menú está abierto */
+#hamburger-btn.open .hamburger-line:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+#hamburger-btn.open .hamburger-line:nth-child(2) {
+    opacity: 0;
+}
+
+#hamburger-btn.open .hamburger-line:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
 .brand-header {
     text-align: center;
     margin-bottom: 2rem;
@@ -85,9 +124,7 @@ main h2 {
 
 .gallery li .box img {
     width: 100%;
-    /* Imagenes responsivas */
     max-width: 100%;
-    /* Imagenes responsivas */
     height: auto;
     margin-bottom: 6px;
 }
@@ -105,7 +142,6 @@ main h2 {
 }
 
 .gallery li .box p {
-    font-family: "Acme", sans-serif;
     text-align: center;
     font-size: 2rem;
     font-weight: bold;
@@ -145,7 +181,7 @@ footer {
 .footer-nav {
     display: flex;
     justify-content: center;
-    margin-bottom: 30px;
+    margin-bottom: 1.875rem;
 }
 
 .footer-nav ul {
@@ -176,7 +212,7 @@ footer {
 .footer-social {
     display: flex;
     justify-content: center;
-    margin-bottom: 30px;
+    margin-bottom: 1.875rem;
 }
 
 .footer-social i {
@@ -193,11 +229,11 @@ footer {
 .footer-copyright {
     text-align: center;
     font-size: 0.9rem;
-    color: #666;
-    padding-top: 20px;
+    color: #d3c5c5;
+    padding-top: 1.25rem;
 }
 
-/* Cursor pointer en la imagen para indicar que es clickeable pequeña animacion */
+/* Cursor pointer en la imagen para indicar que es clickeable */
 .img-clickeable {
     cursor: pointer;
     transition: transform 0.2s ease, opacity 0.2s ease;
@@ -212,14 +248,55 @@ footer {
 /* Adaptar a una tablet */
 @media (max-width: 1024px) {
     #header-container {
-        flex-direction: column;
+        flex-direction: row;
+        justify-content: space-between;
         text-align: center;
+        position: relative;
     }
 
     #header-container #logo {
         width: 100px;
         height: 100px;
-        margin-bottom: 10px;
+        margin-bottom: 0;
+    }
+
+    #hamburger-btn {
+        display: flex;
+    }
+
+    nav#main-nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        max-height: 0;
+        overflow: hidden;
+        background-color: #fff;
+        box-shadow: 0 8px 12px rgba(0, 0, 0, 0.1);
+        transition: max-height 0.35s ease;
+        z-index: 1000;
+    }
+
+    nav#main-nav.open {
+        max-height: 500px;
+        /* suficiente para mostrar todos los links */
+    }
+
+    nav#main-nav ul {
+        margin: 0;
+        padding: 10px 0;
+    }
+
+    nav#main-nav ul li {
+        display: block;
+        width: 100%;
+        text-align: center;
+    }
+
+    nav#main-nav ul li a {
+        display: block;
+        padding: 12px 15px;
+        border-bottom: 1px solid #f0f0f0;
     }
 
     .gallery {
@@ -237,25 +314,6 @@ footer {
 @media (max-width: 768px) {
     #header-container {
         padding: 10px 15px;
-    }
-
-    nav ul {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        padding: 0;
-    }
-
-    nav ul li {
-        display: block;
-        width: 100%;
-        text-align: center;
-    }
-
-    nav ul li a {
-        display: block;
-        padding: 10px 15px;
-        border-bottom: 1px solid #f0f0f0;
     }
 
     .brand-header {
@@ -344,9 +402,7 @@ footer {
     }
 }
 
-/* ===================== */
 /* Botón flotante WhatsApp */
-/* ===================== */
 .whatsapp-float {
     position: fixed;
     bottom: 28px;
@@ -413,7 +469,7 @@ footer {
     animation: waBounceIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.8s both;
 }
 
-/* Pulse ring sutil para llamar la atención */
+/* Animacion sutil para llamar la atención */
 .whatsapp-float::before {
     content: '';
     position: absolute;
