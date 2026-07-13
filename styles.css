@@ -336,6 +336,13 @@ footer {
     .gallery li {
         width: 100%;
         padding: 8px 10px;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .gallery li .box {
+        width: 100%;
+        max-width: 420px;
     }
 
     .gallery li .box p {
