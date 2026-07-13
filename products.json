@@ -5,7 +5,7 @@
             "nombre": "Pizza de Albahaca",
             "precio": 18000,
             "fecha": "21/04/26",
-            "imagen": "img/p-albahaca.jpg",
+            "imagen": "img/p-albahaca.webp",
             "descripcion": "Clásica pizza de muzzarella con agregados de albahaca"
         },
         {
@@ -13,7 +13,7 @@
             "nombre": "Pizza de Cuatro Quesos",
             "precio": 20000,
             "fecha": "21/04/26",
-            "imagen": "img/p-cuatroquesos.jpg",
+            "imagen": "img/p-cuatroquesos.webp",
             "descripcion": "Combinación perfecta y cremosa de cuatro quesos"
         },
         {
@@ -21,7 +21,7 @@
             "nombre": "Pizza Fugazzetta",
             "precio": 19000,
             "fecha": "21/04/26",
-            "imagen": "img/p-fugazzetta.jpg",
+            "imagen": "img/p-fugazzetta.webp",
             "descripcion": "Pizza con cebolla caramelizada y sin salsa"
         },
         {
@@ -29,7 +29,7 @@
             "nombre": "Pizza de Jamón",
             "precio": 18000,
             "fecha": "21/04/26",
-            "imagen": "img/p-jamon.jpg",
+            "imagen": "img/p-jamon.webp",
             "descripcion": "Clásica pizza con muzarella y jamón"
         },
         {
@@ -37,7 +37,7 @@
             "nombre": "Pizza de Muzarella",
             "precio": 18000,
             "fecha": "21/04/26",
-            "imagen": "img/p-muzzarella.jpg",
+            "imagen": "img/p-muzzarella.webp",
             "descripcion": "La clásica pizza de muzzarella de siempre"
         },
         {
@@ -45,7 +45,7 @@
             "nombre": "Pizza Napolitana",
             "precio": 20000,
             "fecha": "21/04/26",
-            "imagen": "img/p-napolitana.jpg",
+            "imagen": "img/p-napolitana.webp",
             "descripcion": "Una pizza suave y esponjosa"
         },
         {
@@ -53,7 +53,7 @@
             "nombre": "Pizza de Rúcula y Jamón",
             "precio": 20000,
             "fecha": "21/04/26",
-            "imagen": "img/p-ruculayjamon.jpg",
+            "imagen": "img/p-ruculayjamon.webp",
             "descripcion": "Pizza con gran sabor y textura"
         },
         {
@@ -61,7 +61,7 @@
             "nombre": "Pizza de Provolone",
             "precio": 27000,
             "fecha": "26/05/26",
-            "imagen": "img/p-provolone.jpg",
+            "imagen": "img/p-provolone.webp",
             "descripcion": "Nueva pizza para que la disfruten todos"
         },
         {
@@ -69,7 +69,7 @@
             "nombre": "Pizza de Panceta y Verdeo",
             "precio": 34000,
             "fecha": "16/06/26",
-            "imagen": "img/p-panceta.jpg",
+            "imagen": "img/p-panceta.webp",
             "descripcion": "Una combinación irresistible con el sabor inteno y ahumado de la panceta."
         },
         {
